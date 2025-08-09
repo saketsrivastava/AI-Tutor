@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Tutor Agent</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="page-header">
+    <h1>🧠 AI Tutor</h1>
+  </header>
+  
+  <div class="container">
+    <div class="sidebar">
+      <h3>Query History</h3>
+      <ul id="historyList"></ul>
+    </div>
+
+    <div class="main">
+      <h2>Ask a Question</h2>
+      <textarea id="question" rows="4" cols="60"></textarea>
+      <button onclick="submitQuestion()">Submit</button>
+      <label>
+        <input type="checkbox" id="contextToggle" unchecked>
+        Preserve conversation context
+      </label>
+      <br><br>
+      <div id="responseBox" class="response-box">Waiting for you to ask a question...</div>
+    </div>
+
+    <div class="settings">
+      <div class="persona-section">
+        <h3>Persona</h3>
+        <select id="persona">
+          <option value="math_tutor">Math Tutor</option>
+          <option value="physics_tutor">Physics Tutor</option>
+          <option value="british_english_tutor">British English Tutor</option>
+          <option value="chemistry_tutor">Chemistry Tutor</option>
+          <option value="biology_tutor">Biology Tutor</option>
+          <option value="computing_tutor">Computing Tutor</option>
+        </select>
+      </div>
+
+      <div class="parameters-section">
+        <h3>Parameters</h3>
+
+        <label for="model_select">Model:</label>
+        <select id="model_select">
+          <option value="gemma-3-4b-it" selected>Gemma 3 4B</option>
+          <option value="google/gemma-3-12b">Gemma 3 12B</option>
+          <option value="mistral-7b-instruct-v0.2">Mistral 7B Instruct</option>
+          <option value="meta-llama-3.1-8b-instruct">LLaMA 3 8B Instruct</option>
+        </select>
+        <button onclick="loadSelectedModel()">Load Model</button>
+        <br><br><br>
+        <label for="max_tokens">Max Tokens:</label>
+        <input type="number" id="max_tokens" value="2048" min="1" max="4096" />
+
+        <label for="temperature" style="display:block; margin-top: 10px;">Temperature:</label>
+        <input type="range" id="temperature" min="0" max="1" step="0.01" value="0.7" />
+        <span id="tempValue">0.7</span>
+      </div>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
